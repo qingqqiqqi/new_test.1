@@ -59,5 +59,7 @@ void bsp_vision_get(VisionFrame_t *out)
  * ============================================================ */
 void bsp_vision_send_cmd(uint8_t cmd)
 {
-    HAL_UART_Transmit(&huart2, &cmd, 1, 1);
-}
+    static uint8_t tx_buf[2];
+    tx_buf[0] = 0xAA;
+    tx_buf[1] = cmd;
+    HAL_UART_Transmit(&huart2, tx_buf, 2, 1);}

@@ -33,8 +33,8 @@ enable_language(C ASM)
 
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME}
-        App/Inc/app_task.h
-        App/Src/app_task.c)
+
+)
 
 
 # Add STM32CubeMX generated sources
@@ -50,6 +50,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         Alg/Src/alg_vision.c
         Bsp/Src/bsp_vision.c
         App/Src/app_task.c
+        Drv/Src/drv_servo.c
+        Bsp/Src/bsp_lora.c
+        App/Src/app_arm.c
         # Add user sources here
 )
 
@@ -58,6 +61,7 @@ target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
         Alg/Inc
         Bsp/Inc
         App/Inc
+        Drv/Inc
     # Add user defined include paths
 )
 

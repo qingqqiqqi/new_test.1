@@ -2,15 +2,17 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-
-#include "app_task.h"
-#include "bsp_vision.h"
 #include "dma.h"
 #include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "bsp_lora.h"
+#include "app_arm.h"
+#include "app_task.h"
+#include "bsp_vision.h"
+#include "drv_servo.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -28,7 +30,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+static uint32_t last_task_tick = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -68,10 +70,15 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_USART2_UART_Init();
+  MX_USART1_UART_Init();
+  MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
   static const char msg[] = "STM32 ready\r\n";
   HAL_UART_Transmit(&huart2, (uint8_t *)msg, 13, 100);
   bsp_vision_init();
+  bsp_lora_init();
+  app_arm_init();
+
 
   /* USER CODE END 2 */
 
@@ -79,8 +86,14 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    app_task_10ms();
-    HAL_Delay(10);
+    if (HAL_GetTick() - last_task_tick >= 10)   // 每 10ms 执行一次
+    {
+      last_task_tick = HAL_GetTick();
+      app_task_10ms();
+    }
+    //HAL_Delay(3000);
+    //drv_servo_send_one(1, 500, 2000);
+
 
     /* USER CODE END WHILE */
 
@@ -88,7 +101,6 @@ int main(void)
   }
   /* USER CODE END 3 */
 }
-
 
 /**
   * @brief System Clock Configuration

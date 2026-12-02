@@ -1,6 +1,8 @@
 #include "app_task.h"
 
 #include "bsp_vision.h"
+#include "bsp_lora.h"
+#include "app_arm.h"
 
 /* ------------------------------------------------------------------
  * vision_stage_task：视觉阶段状态机
@@ -32,4 +34,5 @@ void app_task_10ms(void)
  static uint8_t chassis_state = 0;
 
  vision_stage_task(chassis_state);
+ app_arm_task(bsp_lora_get_key());  
 }
